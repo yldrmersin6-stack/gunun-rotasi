@@ -7,7 +7,7 @@
   <title>Günün Rotası 2.0 | İstanbul Tek Tuşla Tam Gün Planlayıcı & 2026 Tarife Rehberi</title>
   <meta name="description" content="İstanbul'un 39 ilçesi için tek tuşla tam gün planlayıcı: Sabah kahvaltısı, Topkapı Sarayı ve müzeler, AVM'ler, parklar, akşam mekanları, otel önerileri, 2026 güncel otobüs/minibüs/taksi fiyatları ve IST/SAW havalimanı çıkış saati hesaplayıcı." />
   <meta name="keywords" content="Günün Rotası 2.0, İstanbul gezi planlayıcı, 2026 İstanbul taksi otobüs minibüs fiyatları, Topkapı Sarayı, İstanbul 39 ilçe, İstanbul otel önerileri, IST SAW havalimanı çıkış saati" />
-  <link rel="canonical" href="https://github.io" />
+  <link rel="canonical"
 <meta property="og:title" content="Günün Rotası 2.0 | İstanbul 39 İlçe Tam Gün Planlayıcı" />
 <meta property="og:description" content="Sabah kahvaltısından gece oteline kadar 2026 güncel fiyatlarla İstanbul gününü tek tuşla planla!" />
 <meta property="og:url" content="https://github.io" />
@@ -2294,24 +2294,5 @@ appState.tileLayers = {
       document.body.removeChild(ta);
     }
   </script>
-window.addEventListener('DOMContentLoaded', () => {
-  // URL'de ?ilce=... parametresi varsa onu seç, yoksa varsayılan olarak Beşiktaş'ı seç
-  const urlParams = new URLSearchParams(window.location.search);
-  const seciliIlce = urlParams.get('ilce') || 'Beşiktaş';
-  
-  const ilceSelect = document.querySelector('select'); // Başlangıç ilçesi select kutusu
-  if (ilceSelect) {
-    ilceSelect.value = seciliIlce;
-  }
-
-  // "Tek Tuşla Günü Ayarla" butonunu otomatik tetikle
-  const planlaButonu = Array.from(document.querySelectorAll('button'))
-    .find(btn => btn.textContent.includes('Tek Tuşla Günü Ayarla'));
-    
-  if (planlaButonu) {
-    planlaButonu.click();
-  }
-});
-</script>
 </body>
 </html>
