@@ -2290,6 +2290,23 @@ appState.tileLayers = {
       document.body.removeChild(ta);
     }
   </script>
+window.addEventListener('DOMContentLoaded', () => {
+  // URL'de ?ilce=... parametresi varsa onu seç, yoksa varsayılan olarak Beşiktaş'ı seç
+  const urlParams = new URLSearchParams(window.location.search);
+  const seciliIlce = urlParams.get('ilce') || 'Beşiktaş';
+  
+  const ilceSelect = document.querySelector('select'); // Başlangıç ilçesi select kutusu
+  if (ilceSelect) {
+    ilceSelect.value = seciliIlce;
+  }
+
+  // "Tek Tuşla Günü Ayarla" butonunu otomatik tetikle
+  const planlaButonu = Array.from(document.querySelectorAll('button'))
+    .find(btn => btn.textContent.includes('Tek Tuşla Günü Ayarla'));
+    
+  if (planlaButonu) {
+    planlaButonu.click();
+  }
+});
 </body>
 </html>
-```
