@@ -1,4 +1,4 @@
-html
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -2111,5 +2111,16 @@ type="button" data-del-id="${item.id}" class="btn-del-saved px-2 py-1 rounded-lg
       });
     })();
   </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Günün Rotası hazır!"))
+      .catch((error) => console.error("PWA hatası:", error));
+  });
+});
+}
+</script>
 </body>
 </html>
