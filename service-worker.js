@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "gunun-rotasi-v1";
+const CACHE_NAME = "gunun-rotasi-v2";
 
 const FILES_TO_CACHE = [
   "./",
