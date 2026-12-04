@@ -2122,5 +2122,60 @@ if ("serviceWorker" in navigator) {
 });
 }
 </script>
+  <!-- ... mevcut içerik ve script'ler ... -->
+
+  <button
+    id="installAppBtn"
+    type="button"
+    style="
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #0F5132;
+      color: #FAF8F5;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    "
+  >
+    Telefona İndir
+  </button>
+
+  <script>
+    (() => {
+      let deferredPrompt = null;
+      const installBtn = document.getElementById("installAppBtn");
+      if (!installBtn) return;
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.style.display = "inline-flex";
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          installBtn.style.display = "none";
+          return;
+        }
+
+        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        if (isIos) {
+          alert("Telefona kurmak için tarayıcıda Paylaş menüsünden 'Ana Ekrana Ekle' seçeneğine dokunun.");
+        }
+      });
+
+      window.addEventListener("appinstalled", () => {
+        installBtn.style.display = "none";
+        deferredPrompt = null;
+      });
+    })();
+  </script>
 </body>
 </html>
