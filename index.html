@@ -2177,5 +2177,32 @@ if ("serviceWorker" in navigator) {
       });
     })();
   </script>
+<button id="gununRotasiInstallBtn" type="button" style="position:fixed;right:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:none;border-radius:999px;background:#0F5132;color:#FAF8F5;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,0.22);cursor:pointer;">
+  Telefona İndir
+</button>
+
+<script>
+(function () {
+  var deferredPrompt = null;
+  var btn = document.getElementById("gununRotasiInstallBtn");
+  if (!btn) return;
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  btn.addEventListener("click", function () {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () {
+        deferredPrompt = null;
+      });
+      return;
+    }
+    alert("Uygulamayı telefona eklemek için tarayıcı menüsünden (⋮ veya Paylaş) 'Ana ekrana ekle' seçeneğine dokunun.");
+  });
+})();
+</script>
 </body>
 </html>
