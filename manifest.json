@@ -1,7 +1,7 @@
 {
   "name": "Günün Rotası - İstanbul",
   "short_name": "Günün Rotası",
-  "description": "İstanbul'un 39 ilçesinde her bütçeye uygun gezi planı."
+  "description": "İstanbul'un 39 ilçesinde her bütçeye uygun gezi planı.",
   "lang": "tr-TR",
   "start_url": "./",
   "scope": "./",
