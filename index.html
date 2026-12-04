@@ -2204,5 +2204,29 @@ if ("serviceWorker" in navigator) {
   });
 })();
 </script>
+<script>
+window.addEventListener("load", () => {
+  if (location.search.includes("makeIcons=1")) {
+    [192, 512].forEach((size, idx) => {
+      setTimeout(() => {
+        const c = document.createElement("canvas");
+        c.width = c.height = size;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#0F5132";
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = "#FAF8F5";
+        ctx.font = "bold " + Math.round(size * 0.34) + "px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("GR", size / 2, size / 2);
+        const a = document.createElement("a");
+        a.href = c.toDataURL("image/png");
+        a.download = "icon-" + size + ".png";
+        a.click();
+      }, idx * 500);
+    });
+  }
+});
+</script>
 </body>
 </html>
